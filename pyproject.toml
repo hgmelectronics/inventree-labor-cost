@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventree-labor-cost"
+version = "0.2.0"
+description = "InvenTree plugin: labor steps, labor rates, batch sizes and estimated cost per unit"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "HGM Automotive Electronics" }]
+
+[project.urls]
+Homepage = "https://github.com/hgmelectronics/inventree-labor-cost"
+
+[project.entry-points."inventree_plugins"]
+LaborCost = "inventree_labor_cost.plugin:LaborCostPlugin"
+
+[tool.setuptools]
+packages = ["inventree_labor_cost", "inventree_labor_cost.migrations"]
+
+[tool.setuptools.package-data]
+inventree_labor_cost = ["static/*", "templates/inventree_labor_cost/*"]
