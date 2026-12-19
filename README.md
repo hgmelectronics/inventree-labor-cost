@@ -26,7 +26,7 @@ changes no InvenTree code. Tested with InvenTree 1.7.6.
 
 Add this line to InvenTree's `plugins.txt`, with the version you want:
 
-    inventree-labor-cost @ git+https://github.com/hgmelectronics/inventree-labor-cost@v0.2.0
+    inventree-labor-cost @ git+https://github.com/hgmelectronics/inventree-labor-cost@v0.2.1
 
 Then:
 

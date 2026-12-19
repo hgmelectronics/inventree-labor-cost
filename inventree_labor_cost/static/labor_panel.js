@@ -1,6 +1,7 @@
 /**
- * "Labor and Cost" panel: estimated cost per unit, shown as three bills: per
- * item, per batch and per job.
+ * "Labor and Cost" panel: estimated cost per unit, with the labor steps and
+ * extra materials shown as three bills: per item, per batch and per job. BOM
+ * lines are on the part's BOM tab; this panel shows only their total.
  */
 
 const money = (v) => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 4});
@@ -17,12 +18,14 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<
 
 const TD = 'style="padding:4px 8px;border-bottom:1px solid #ddd"';
 const TR = 'style="padding:4px 8px;border-bottom:1px solid #ddd;text-align:right"';
+// Section headings sit well below the table before them and close to their own table.
+const H4 = 'style="margin:32px 0 6px"';
 const partLink = (pk, ipn, name) => `<a href="/web/part/${pk}/">${esc(ipn ? ipn + ' ' : '')}${esc(name)}</a>`;
 
 function bill(title, rows) {
-    if (!rows.length) return `<h4 style="margin-top:16px">${title}</h4><p>Nothing.</p>`;
+    if (!rows.length) return `<h4 ${H4}>${title}</h4><p style="margin:0">Nothing.</p>`;
     const total = rows.reduce((s, r) => s + r.perUnit, 0);
-    return `<h4 style="margin-top:16px">${title} <span style="font-weight:normal">(${money(total)} per unit)</span></h4>
+    return `<h4 ${H4}>${title} <span style="font-weight:normal">(${money(total)} per unit)</span></h4>
       <table style="border-collapse:collapse;width:100%">
         <thead><tr><th ${TD}>Kind</th><th ${TD}>What</th><th ${TR}>Each</th><th ${TR}>Times per build</th><th ${TR}>Price or rate</th><th ${TR}>Per unit</th><th ${TD}>Notes</th></tr></thead>
         <tbody>${rows.map((r) => `<tr><td ${TD}>${r.kind}</td><td ${TD}>${r.what}</td><td ${TR}>${r.each}</td>
@@ -42,13 +45,6 @@ export async function renderPanel(target, data) {
     }
 
     const groups = {Item: [], Batch: [], Job: []};
-    for (const l of e.lines) {
-        groups.Item.push({
-            kind: 'BOM', what: partLink(l.part, l.ipn, l.name), each: `${num(l.quantity)} ${esc(l.units)}`, times: '',
-            price: l.priced ? money(l.unit_cost) + (l.kind === 'assembly' ? ' (its own estimate)' : '') : '<b>no price</b>',
-            perUnit: l.line_cost, notes: '',
-        });
-    }
     for (const x of e.extras) {
         groups[x.per].push({
             kind: 'Material', what: partLink(x.part, x.ipn, x.name), each: `${num(x.quantity)} ${esc(x.units)}`,
@@ -71,7 +67,7 @@ export async function renderPanel(target, data) {
       ${warn}
       <table style="border-collapse:collapse;margin-bottom:8px">
         <tr><td ${TD}><b>Estimated cost per unit</b></td><td ${TR}><b>${money(e.cost)}</b></td></tr>
-        <tr><td ${TD}>BOM materials</td><td ${TR}>${money(e.materials)}</td></tr>
+        <tr><td ${TD}>BOM materials (<a href="/web/part/${e.part}/bom">BOM</a>)</td><td ${TR}>${money(e.materials)}</td></tr>
         <tr><td ${TD}>Extra materials</td><td ${TR}>${money(e.extra_materials)}</td></tr>
         <tr><td ${TD}>Labor, this part (${dur(e.labor_seconds_own)})</td><td ${TR}>${money(e.labor_cost_own)}</td></tr>
         <tr><td ${TD}>Labor, in subassemblies</td><td ${TR}>${money(sub)}</td></tr>

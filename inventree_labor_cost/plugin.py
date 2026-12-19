@@ -33,7 +33,7 @@ class LaborCostPlugin(AppMixin, UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
     SLUG = 'labor-cost'
     TITLE = 'Labor and Estimated Cost'
     DESCRIPTION = 'Labor steps, labor rates, batch sizes and estimated cost per unit'
-    VERSION = '0.2.0'
+    VERSION = '0.2.1'
     AUTHOR = 'HGM Automotive Electronics'
 
     def setup_urls(self):
