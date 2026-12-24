@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inventree-labor-cost"
-version = "0.2.1"
+version = "0.2.2"
 description = "InvenTree plugin: labor steps, labor rates, batch sizes and estimated cost per unit"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -21,4 +21,4 @@ LaborCost = "inventree_labor_cost.plugin:LaborCostPlugin"
 packages = ["inventree_labor_cost", "inventree_labor_cost.migrations"]
 
 [tool.setuptools.package-data]
-inventree_labor_cost = ["static/*", "templates/inventree_labor_cost/*"]
+inventree_labor_cost = ["static/.vite/*", "static/assets/*", "templates/inventree_labor_cost/*"]

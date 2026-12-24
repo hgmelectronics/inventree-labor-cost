@@ -26,7 +26,7 @@ changes no InvenTree code. Tested with InvenTree 1.7.6.
 
 Add this line to InvenTree's `plugins.txt`, with the version you want:
 
-    inventree-labor-cost @ git+https://github.com/hgmelectronics/inventree-labor-cost@v0.2.1
+    inventree-labor-cost @ git+https://github.com/hgmelectronics/inventree-labor-cost@v0.2.2
 
 Then:
 
@@ -38,6 +38,18 @@ Then:
 
 Processes, labor steps, extra materials and build sizes are edited in
 InvenTree's admin pages, under `/admin/inventree_labor_cost/`.
+
+## Changing the panel
+
+The panel's source is `frontend/src/labor_panel.js`. Vite builds it into
+`inventree_labor_cost/static/`, under a file name that changes with its contents,
+so browsers never reuse an old copy. After a change, with Node.js installed:
+
+    cd frontend
+    npm ci
+    npm run build
+
+Commit the built files with the source: the install does not run Node.js.
 
 ## License
 
