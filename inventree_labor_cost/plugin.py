@@ -11,6 +11,8 @@ from django.urls import path
 from plugin import InvenTreePlugin
 from plugin.mixins import AppMixin, UrlsMixin, UserInterfaceMixin
 
+from . import api
+
 
 def part_estimate(request, pk):
     from part.models import Part
@@ -33,11 +35,21 @@ class LaborCostPlugin(AppMixin, UrlsMixin, UserInterfaceMixin, InvenTreePlugin):
     SLUG = 'labor-cost'
     TITLE = 'Labor and Estimated Cost'
     DESCRIPTION = 'Labor steps, labor rates, batch sizes and estimated cost per unit'
-    VERSION = '0.2.2'
+    VERSION = '0.3.0'
     AUTHOR = 'HGM Automotive Electronics'
 
     def setup_urls(self):
-        return [path('part/<int:pk>/estimate/', part_estimate, name='part-estimate')]
+        return [
+            path('part/<int:pk>/estimate/', part_estimate, name='part-estimate'),
+            path('process/', api.ProcessList.as_view(), name='process-list'),
+            path('process/<int:pk>/', api.ProcessDetail.as_view(), name='process-detail'),
+            path('labor-step/', api.LaborStepList.as_view(), name='labor-step-list'),
+            path('labor-step/<int:pk>/', api.LaborStepDetail.as_view(), name='labor-step-detail'),
+            path('extra-material/', api.ExtraMaterialList.as_view(), name='extra-material-list'),
+            path('extra-material/<int:pk>/', api.ExtraMaterialDetail.as_view(), name='extra-material-detail'),
+            path('build-size/', api.BuildSizeList.as_view(), name='build-size-list'),
+            path('build-size/<int:pk>/', api.BuildSizeDetail.as_view(), name='build-size-detail'),
+        ]
 
     def get_ui_panels(self, request, context, **kwargs):
         context = context or {}
